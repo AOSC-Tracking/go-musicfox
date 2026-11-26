@@ -106,26 +106,13 @@ func TestMainMenuHelpActionShowsMarkdownPopup(t *testing.T) {
 	}
 }
 
-func TestMainMenuCheckUpdateActionReturnsNotificationCommand(t *testing.T) {
-	app, netease := newFormPageTestApp(t)
+func TestMainMenuCheckUpdateActionRemoved(t *testing.T) {
+	_, netease := newFormPageTestApp(t)
 	menu := NewMainMenu(netease)
-	updateIndex := -1
-	for i, item := range menu.menus {
+	for _, item := range menu.menus {
 		if item.Title == "检查更新" {
-			updateIndex = i
-			break
+			t.Fatal("main menu still contains the disabled check-update entry")
 		}
-	}
-	if updateIndex < 0 {
-		t.Fatal("main menu does not contain check-update entry")
-	}
-
-	page, cmd := menu.Action(app, updateIndex)
-	if page != app.MustMain() || cmd == nil {
-		t.Fatalf("check-update action returned page=%T cmd=%v, want current main page and notification command", page, cmd)
-	}
-	if submenu := menu.SubMenu(app, updateIndex); submenu != nil {
-		t.Fatalf("check-update entry still opens submenu %T", submenu)
 	}
 }
 

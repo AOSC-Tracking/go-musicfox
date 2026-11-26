@@ -7,7 +7,6 @@ import (
 
 const (
 	mainMenuHelpIndex        = 18
-	mainMenuCheckUpdateIndex = 19
 )
 
 type MainMenu struct {
@@ -40,7 +39,6 @@ func NewMainMenu(netease *Netease) *MainMenu {
 			{Title: "主播电台"},
 			{Title: "LastFM"},
 			{Title: "帮助"},
-			{Title: "检查更新"},
 		},
 		menuList: []Menu{
 			NewDailyRecommendSongsMenu(base),
@@ -62,7 +60,6 @@ func NewMainMenu(netease *Netease) *MainMenu {
 			NewRadioDjTypeMenu(base),
 			NewLastfm(base),
 			nil, // 帮助由 Action 直接打开 Markdown 弹窗，不再进入子菜单。
-			nil, // 检查更新由 Action 异步执行，并直接显示 TUI 通知。
 		},
 	}
 	return mainMenu
@@ -107,8 +104,6 @@ func (m *MainMenu) Action(app *model.App, index int) (model.Page, tea.Cmd) {
 	case mainMenuHelpIndex:
 		showHelpPopup(app)
 		return app.MustMain(), nil
-	case mainMenuCheckUpdateIndex:
-		return app.MustMain(), checkUpdateCmd()
 	default:
 		return m.baseMenu.Action(app, index)
 	}
